@@ -5,56 +5,64 @@
       "file": "scripts/air-duck.lua",
       "author": "sunshine.cc",
       "version": "1.0",
-      "description": "agacha sozinho enquanto você está no ar"
+      "description": "agacha sozinho enquanto você está no ar",
+      "description_en": "crouches on its own while you are in the air"
     },
     {
       "name": "box-esp",
       "file": "scripts/box-esp.lua",
       "author": "sunshine.cc",
       "version": "1.0",
-      "description": "caixa, nome, vida e arma dos inimigos"
+      "description": "caixa, nome, vida e arma dos inimigos",
+      "description_en": "box, name, health and weapon of enemies"
     },
     {
       "name": "camera-fov",
       "file": "scripts/camera-fov.lua",
       "author": "sunshine.cc",
       "version": "1.0",
-      "description": "muda o campo de visão aos poucos, sem mexer quando a mira está aberta"
+      "description": "muda o campo de visão aos poucos, sem mexer quando a mira está aberta",
+      "description_en": "changes the field of view smoothly and leaves it alone while scoped"
     },
     {
       "name": "grenades",
       "file": "scripts/grenades.lua",
       "author": "sunshine.cc",
       "version": "1.0",
-      "description": "nome e distância das granadas no ar e das armas no chão"
+      "description": "nome e distância das granadas no ar e das armas no chão",
+      "description_en": "name and distance of grenades in the air and weapons on the ground"
     },
     {
       "name": "hello",
       "file": "scripts/hello.lua",
       "author": "sunshine.cc",
       "version": "1.0",
-      "description": "primeiro script: opções no menu e um texto na tela"
+      "description": "primeiro script: opções no menu e um texto na tela",
+      "description_en": "first script: menu options and a text on screen"
     },
     {
       "name": "hit-notify",
       "file": "scripts/hit-notify.lua",
       "author": "sunshine.cc",
       "version": "1.0",
-      "description": "aviso na tela quando você acerta ou elimina alguém"
+      "description": "aviso na tela quando você acerta ou elimina alguém",
+      "description_en": "on-screen notice when you hit or kill someone"
     },
     {
       "name": "kill-counter",
       "file": "scripts/kill-counter.lua",
       "author": "sunshine.cc",
       "version": "1.0",
-      "description": "conta suas kills e guarda o total entre as partidas"
+      "description": "conta suas kills e guarda o total entre as partidas",
+      "description_en": "counts your kills and keeps the total between matches"
     },
     {
       "name": "sniper-dot",
       "file": "scripts/sniper-dot.lua",
       "author": "sunshine.cc",
       "version": "1.0",
-      "description": "ponto no centro com as snipers quando a mira está fechada"
+      "description": "ponto no centro com as snipers quando a mira está fechada",
+      "description_en": "center dot with snipers while unscoped"
     }
   ]
 }

@@ -33,7 +33,11 @@ for text in sorted(notes - en.keys()):
 for text in sorted(en.keys() - texts - notes):
     print("sobrando em en.json:", text)
 
+# o menu em inglês mostra description_en; sem ela, mostra description
 index = {"scripts": [{k: v for k, v in s.items() if k != "code"} for s in scripts]}
+for s in index["scripts"]:
+    if s["description"] in en:
+        s["description_en"] = en[s["description"]]
 (root / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 data = json.dumps({"api": api, "scripts": scripts, "en": en}, ensure_ascii=False).replace("</", "<\\/")
