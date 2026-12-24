@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scripts Lua do sunshine</title>
+<meta name="description" content="Documentação, exemplos e biblioteca de scripts Lua do menu sunshine.cc.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23adc0ff'/%3E%3Cg fill='%23111'%3E%3Cpath d='M6 15a6 6 0 0 1 12 0z'/%3E%3Crect x='4' y='16.500' width='16' height='1.600' rx='.8'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#101116;--panel:#191b22;--raised:#22252e;--ink:#eceffb;--dim:#a3a9bd;--accent:#adc0ff;--line:#2c303c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+code,pre{font-family:"JetBrains Mono",Consolas,monospace;font-size:14px}
+pre{margin:0;overflow-x:auto;line-height:1.65;scrollbar-width:thin;scrollbar-color:#3a4052 transparent}
+code{overflow-wrap:anywhere}
+.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+header{position:sticky;top:0;z-index:5;background:#101116f2;border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;text-decoration:none;flex:none}
+nav,.side{scrollbar-width:none}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav a{flex:none;color:var(--dim);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:9px}
+nav a:hover{color:var(--ink);background:var(--panel)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(#101116,#1a1e2e 60%,#2b3350);padding:clamp(48px,7vw,96px) max(5vw,16px) clamp(80px,10vw,150px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px);align-items:center}
+.sun{position:absolute;left:50%;bottom:0;width:max(1240px,100%);transform:translateX(-50%);display:block}
+h1{font-size:clamp(34px,4.600vw,54px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.1;font-weight:800;letter-spacing:-.015em;margin:0 0 10px}
+h3{font-size:19px;margin:0 0 4px}
+p{margin:0 0 14px;max-width:66ch}
+.lead{color:var(--dim)}
+.hero p{font-size:18px;color:#c9cfe4}
+button,.button{font:600 15px/1 Inter,system-ui,sans-serif;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--raised);color:var(--ink);cursor:pointer;text-decoration:none}
+button:hover,.button:hover{border-color:var(--accent)}
+.main{background:var(--accent);color:#11131b;border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.window{background:#14161de8;border:1px solid #ffffff1f;border-radius:14px;box-shadow:0 24px 60px #0008}
+.window b{display:block;padding:12px 18px;border-bottom:1px solid #ffffff14;font-size:14px;font-weight:500;color:var(--dim)}
+.window pre{padding:16px 18px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:30px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{border-top:2px solid var(--accent);padding-top:14px;color:var(--dim)}
+.steps strong{display:block;color:var(--ink);font-size:18px}
+kbd{font:500 13px "JetBrains Mono",Consolas,monospace;background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:var(--ink)}
+.alt{background:var(--panel)}
+.script{border-top:1px solid var(--line)}
+.script:last-child{border-bottom:1px solid var(--line)}
+.script summary{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:20px;align-items:center;padding:14px 0;cursor:pointer;list-style:none}
+.script summary::-webkit-details-marker{display:none}
+.script summary b{font-size:17px}
+.script summary span{color:var(--dim)}
+.script summary::after{content:"ver código";color:var(--accent);font-weight:600;font-size:15px}
+.script[open] summary::after{content:"fechar"}
+.code{background:var(--bg);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.script .row{margin-bottom:18px}
+.find{display:grid;grid-template-columns:210px minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:26px}
+.side{position:sticky;top:76px;align-self:start;display:grid;gap:2px}
+.side a{color:var(--dim);text-decoration:none;padding:7px 10px;border-radius:8px;font-size:15px}
+.side a:hover{color:var(--ink);background:var(--panel)}
+input{width:100%;font:16px Inter,system-ui,sans-serif;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+input::placeholder{color:var(--dim)}
+.group{margin-top:34px}
+.group>p{color:var(--dim);font-size:15px;margin:4px 0 12px;max-width:76ch}
+.item{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:4px 24px;padding:10px 0;border-top:1px solid var(--line)}
+.item code{color:var(--ink)}
+.item span{color:var(--dim);font-size:15px}
+.item i{font-style:normal;color:var(--accent)}
+.limits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:28px 0}
+.limits div{color:var(--dim)}
+.limits b{display:block;color:var(--accent);font-size:32px;line-height:1.2;font-weight:800}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+footer{color:var(--dim);font-size:15px;padding:28px max(5vw,16px);border-top:1px solid var(--line)}
+.k{color:#c792ea}.s{color:#e8b48f}.c{color:#7f9a72}.n{color:#b9d6a3}.f{color:#e3dca4}.l{color:#7fd6c2}
+@media(max-width:900px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.steps,.limits{grid-template-columns:repeat(2,minmax(0,1fr))}.find{grid-template-columns:minmax(0,1fr)}.side{position:static;display:flex;overflow-x:auto}.side a{flex:none}}
+@media(max-width:600px){.brand span{display:none}.steps,.limits,.item{grid-template-columns:minmax(0,1fr)}.script summary{grid-template-columns:minmax(0,1fr) auto}.script summary span{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#topo"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#adc0ff"/><g fill="#111"><path d="M6.500 14.500a5.500 5.500 0 0 1 11 0z"/><rect x="4.500" y="16" width="15" height="1.600" rx=".8"/><rect x="7.500" y="18.700" width="9" height="1.600" rx=".8"/></g><path d="M12 4.200v1.900M6.300 6.600l1.200 1.200M17.700 6.600l-1.200 1.200" stroke="#111" stroke-width="1.500" stroke-linecap="round"/></svg><span>sunshine.cc lua</span></a>
+  <nav aria-label="Seções"><a href="#comecar">Começar</a><a href="#exemplos">Exemplos</a><a href="#referencia">Referência</a><a href="#limites">Limites</a><a href="#biblioteca">Biblioteca</a></nav>
+</div></header>
+
+<main id="topo">
+<section class="hero">
+  <svg class="sun" viewBox="0 0 1240 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <defs>
+      <linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe6ff"/><stop offset="1" stop-color="#8fa4ee"/></linearGradient>
+      <radialGradient id="g" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#adc0ff" stop-opacity=".5"/><stop offset="1" stop-color="#adc0ff" stop-opacity="0"/></radialGradient>
+      <clipPath id="h"><rect width="1240" height="330"/></clipPath>
+    </defs>
+    <ellipse cx="880" cy="330" rx="620" ry="330" fill="url(#g)" clip-path="url(#h)"/>
+    <circle cx="880" cy="330" r="215" fill="url(#d)" clip-path="url(#h)"/>
+    <rect y="330" width="1240" height="90" fill="#171a27"/>
+    <g fill="#adc0ff"><rect x="590" y="346" width="580" height="7" rx="3.500" opacity=".75"/><rect x="690" y="368" width="380" height="6" rx="3" opacity=".5"/><rect x="770" y="389" width="220" height="5" rx="2.500" opacity=".3"/></g>
+  </svg>
+  <div class="wrap">
+    <div>
+      <h1>Escreva seus scripts dentro do menu</h1>
+      <p>Lua 5.4 com editor, console e biblioteca no próprio sunshine.cc. Desenhe na tela, crie opções no menu e reaja ao que acontece na partida.</p>
+      <div class="row"><a class="button main" href="#comecar">Começar</a><a class="button" href="#referencia">Ver a referência</a></div>
+    </div>
+    <div class="window"><b>hello.lua</b><pre><code id="sample"></code></pre></div>
+  </div>
+</section>
+
+<section class="band" id="comecar"><div class="wrap">
+  <h2>Do zero ao primeiro script</h2>
+  <p class="lead">Não precisa instalar nada. O editor vem com o menu.</p>
+  <ol class="steps">
+    <li><strong>Abra Scripts</strong>Fica na barra lateral do menu, abaixo de Configs.</li>
+    <li><strong>Crie um arquivo</strong>Escreva um nome no campo de busca e clique em +. Ele já nasce com um exemplo que funciona.</li>
+    <li><strong>Rode</strong><kbd>F5</kbd> salva e roda, <kbd>Ctrl</kbd> <kbd>S</kbd> só salva, <kbd>Ctrl</kbd> <kbd>Espaço</kbd> completa o nome das funções.</li>
+    <li><strong>Ajuste</strong>O que você cria com <code>ui.*</code> aparece na página do script. Cada script carregado ganha uma linha na barra lateral.</li>
+  </ol>
+</div></section>
+
+<section class="band alt" id="exemplos"><div class="wrap">
+  <h2>Exemplos para abrir e mudar</h2>
+  <p class="lead">Os mesmos arquivos vêm no menu: com a lista vazia, clique em "adicionar os exemplos".</p>
+  <div id="scripts"></div>
+</div></section>
+
+<section class="band" id="referencia"><div class="wrap">
+  <h2>Referência</h2>
+  <p class="lead">O que está entre colchetes é opcional. No editor, o botão do livro abre esta lista ao lado do código.</p>
+  <div class="find">
+    <div class="side" id="side"></div>
+    <div>
+      <label for="search" hidden>Buscar na referência</label>
+      <input id="search" type="search" placeholder="Buscar: bbox, notify, fov..." autocomplete="off">
+      <div id="api"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="limites"><div class="wrap">
+  <h2>O que um script não pode fazer</h2>
+  <p class="lead">Cada script roda separado dos outros. Se passar de um limite ele é descarregado e o motivo aparece no console.</p>
+  <div class="limits">
+    <div><b>30 ms</b>por quadro em paint</div>
+    <div><b>50 ms</b>nos outros callbacks</div>
+    <div><b>64 MB</b>de memória por script</div>
+    <div><b>1 MB</b>de dados guardados com db</div>
+  </div>
+  <div class="two">
+    <div><h3>Arquivos e internet</h3><p class="lead">Sem acesso a arquivos do computador, a programas ou à rede. Imagens e fontes só das pastas <code>images</code> e <code>fonts</code>, e dados só pelo <code>db</code>.</p></div>
+    <div><h3>Console do jogo</h3><p class="lead">Comandos que desconectam, mudam binds, gravam configs ou mexem com senhas são recusados. Os outros têm um limite por segundo.</p></div>
+    <div><h3>Mira</h3><p class="lead">O ângulo do comando é só leitura. O menu decide a mira final do tiro, e um script que mudasse só uma parte dela faria o tiro sair para outro lugar.</p></div>
+    <div><h3>Desenho e trace</h3><p class="lead"><code>render.*</code> só em paint e menu_paint. <code>trace.*</code> só nos callbacks do jogo. Para usar um no outro, guarde o resultado numa variável.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="biblioteca"><div class="wrap two">
+  <div>
+    <h2>Monte a sua biblioteca</h2>
+    <p class="lead">A aba library do menu instala scripts de qualquer repositório público do GitHub que tenha um <code>index.json</code> na raiz. Escreva <code>dono/repositório</code> e clique em abrir. Os exemplos desta página estão em <code>OWLx001/Sunshine-luadocs</code>.</p>
+    <p class="lead">O script baixado não carrega sozinho. Leia o código antes de ligar: um script pode mudar as opções do seu menu e mandar comandos ao console.</p>
+  </div>
+  <div class="window"><b>index.json</b><pre><code>{
+  "scripts": [
+    {
+      "name": "hit-notify",
+      "file": "scripts/hit-notify.lua",
+      "author": "seu nome",
+      "version": "1.0",
+      "description": "aviso quando você acerta"
+    }
+  ]
+}</code></pre></div>
+</div></section>
+</main>
+<footer><div class="wrap">Scripts ficam em <code>%APPDATA%\velocity\lua</code>. Arquivos desta página: <a href="https://github.com/OWLx001/Sunshine-luadocs">OWLx001/Sunshine-luadocs</a>.</div></footer>
+
+<script src="data.js"></script>
+<script>
+{
+const esc = t => t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const words = new Set('and break do else elseif end false for function goto if in local nil not or repeat return then true until while'.split(' '));
+const libs = new Set('render ui entity callbacks engine globals input client json script vector color math string table cvar db menu trace print ipairs pairs'.split(' '));
+const paint = code => {
+  const rule = /(--[^\n]*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)(\s*\()?|([\s\S])/g;
+  return code.replace(rule, (all, c, s, n, w, call, other) => {
+    if (c) return `<span class="c">${esc(c)}</span>`;
+    if (s) return `<span class="s">${esc(s)}</span>`;
+    if (n) return `<span class="n">${n}</span>`;
+    if (w) return (words.has(w) ? `<span class="k">${w}</span>` : libs.has(w) ? `<span class="l">${w}</span>` : call ? `<span class="f">${w}</span>` : w) + (call || '');
+    return esc(other);
+  });
+};
+const at = id => document.getElementById(id);
+const { api, scripts } = window.DOCS;
+const plain = code => code.replace(/^(--[^\n]*\n)+\n?/, '');
+
+at('sample').innerHTML = paint(plain(scripts.find(s => s.name === 'hello').code).trimEnd());
+
+at('scripts').innerHTML = scripts.map((s, i) => `<details class="script"><summary><b>${esc(s.name)}</b><span>${esc(s.description)}</span></summary>
+<div class="code"><pre><code>${paint(s.code)}</code></pre></div>
+<div class="row"><button type="button" data-copy="${i}">Copiar</button><a class="button" href="${esc(s.file)}" download>Baixar</a></div></details>`).join('');
+at('scripts').addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]');
+  if (!b) return;
+  try { await navigator.clipboard.writeText(scripts[b.dataset.copy].code); b.textContent = 'Copiado'; }
+  catch { b.textContent = 'Não deu para copiar'; }
+  setTimeout(() => b.textContent = 'Copiar', 1600);
+});
+
+at('side').innerHTML = api.map(g => `<a href="#api-${g.id}">${esc(g.title)}</a>`).join('');
+const show = () => {
+  const q = at('search').value.trim().toLowerCase();
+  const html = api.map(g => {
+    const items = g.items.filter(i => !q || i.join(' ').toLowerCase().includes(q));
+    if (!items.length) return '';
+    return `<div class="group" id="api-${g.id}"><h3>${esc(g.title)}</h3>${g.note && !q ? `<p>${esc(g.note)}</p>` : ''}${items.map(([name, back, text]) =>
+      `<div class="item"><code>${esc(name)}</code><span>${back ? `<i>${esc(back)}</i>` : ''}${back && text ? ' · ' : ''}${esc(text)}</span></div>`).join('')}</div>`;
+  }).join('');
+  at('api').innerHTML = html || `<p class="group">Nada com "${esc(q)}".</p>`;
+};
+at('search').addEventListener('input', show);
+show();
+}
+</script>
+</body>
+</html>
