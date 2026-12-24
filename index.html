@@ -97,7 +97,7 @@ footer{color:var(--dim);font-size:15px;padding:28px max(5vw,16px);border-top:1px
 <body>
 <header><div class="wrap">
   <a class="brand" href="#topo"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#adc0ff"/><g fill="#111"><path d="M6.500 14.500a5.500 5.500 0 0 1 11 0z"/><rect x="4.500" y="16" width="15" height="1.600" rx=".8"/><rect x="7.500" y="18.700" width="9" height="1.600" rx=".8"/></g><path d="M12 4.200v1.900M6.300 6.600l1.200 1.200M17.700 6.600l-1.200 1.200" stroke="#111" stroke-width="1.500" stroke-linecap="round"/></svg><span>sunshine.cc lua</span></a>
-  <nav id="nav" aria-label="Seções"><a href="#comecar"><span lang="pt-BR">Começar</span><span lang="en">Start</span></a><a href="#exemplos"><span lang="pt-BR">Exemplos</span><span lang="en">Examples</span></a><a href="#referencia"><span lang="pt-BR">Referência</span><span lang="en">Reference</span></a><a href="#limites"><span lang="pt-BR">Limites</span><span lang="en">Limits</span></a><a href="#biblioteca"><span lang="pt-BR">Biblioteca</span><span lang="en">Library</span></a></nav>
+  <nav id="nav" aria-label="Seções"><a href="#comecar"><span lang="pt-BR">Começar</span><span lang="en">Start</span></a><a href="#exemplos"><span lang="pt-BR">Exemplos</span><span lang="en">Examples</span></a><a href="#referencia"><span lang="pt-BR">Referência</span><span lang="en">Reference</span></a><a href="#limites"><span lang="pt-BR">Limites</span><span lang="en">Limits</span></a><a href="#biblioteca"><span lang="pt-BR">Biblioteca</span><span lang="en">Library</span></a><a href="#mcp">MCP</a></nav>
   <button type="button" id="lang"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span lang="en"><span class="long">Português</span><span class="short">PT</span></span><span lang="pt-BR"><span class="long">English</span><span class="short">EN</span></span></button>
 </div></header>
 
@@ -186,6 +186,25 @@ footer{color:var(--dim);font-size:15px;padding:28px max(5vw,16px);border-top:1px
       "description": "<span lang="pt-BR">aviso quando você acerta</span><span lang="en">notice when you hit</span>"
     }
   ]
+}</code></pre></div>
+</div></section>
+
+<section class="band alt" id="mcp"><div class="wrap two">
+  <div>
+    <h2><span lang="pt-BR">Deixe um agente de IA escrever</span><span lang="en">Let an AI agent write it</span></h2>
+    <p class="lead"><span lang="pt-BR">O menu fala MCP. Em <strong>Scripts, mcp</strong>, ligue "aceitar agentes" e copie o comando para o Claude Code ou o JSON para o Cursor e outros. O agente lê a referência, escreve o script, carrega e vê o console enquanto o jogo roda.</span><span lang="en">The menu speaks MCP. In <strong>Scripts, mcp</strong>, turn on "accept agents" and copy the command for Claude Code or the JSON for Cursor and others. The agent reads the reference, writes the script, loads it and sees the console while the game runs.</span></p>
+    <p class="lead"><span lang="pt-BR">Vem desligado, só aceita conexões do próprio computador e pede um token. O que o agente escreve tem os mesmos limites de qualquer script. Não compartilhe o que você copiou: o token vai junto.</span><span lang="en">It is off by default, only accepts connections from the same computer and asks for a token. What the agent writes has the same limits as any script. Do not share what you copied: the token goes with it.</span></p>
+  </div>
+  <div class="window"><b>mcp.json</b><pre><code>{
+  "mcpServers": {
+    "sunshine": {
+      "type": "http",
+      "url": "http://127.0.0.1:28470/mcp",
+      "headers": {
+        "Authorization": "Bearer <span lang="pt-BR">seu token</span><span lang="en">your token</span>"
+      }
+    }
+  }
 }</code></pre></div>
 </div></section>
 </main>
