@@ -1,0 +1,60 @@
+{
+  "scripts": [
+    {
+      "name": "air-duck",
+      "file": "scripts/air-duck.lua",
+      "author": "sunshine.cc",
+      "version": "1.0",
+      "description": "agacha sozinho enquanto você está no ar"
+    },
+    {
+      "name": "box-esp",
+      "file": "scripts/box-esp.lua",
+      "author": "sunshine.cc",
+      "version": "1.0",
+      "description": "caixa, nome, vida e arma dos inimigos"
+    },
+    {
+      "name": "camera-fov",
+      "file": "scripts/camera-fov.lua",
+      "author": "sunshine.cc",
+      "version": "1.0",
+      "description": "muda o campo de visão aos poucos, sem mexer quando a mira está aberta"
+    },
+    {
+      "name": "grenades",
+      "file": "scripts/grenades.lua",
+      "author": "sunshine.cc",
+      "version": "1.0",
+      "description": "nome e distância das granadas no ar e das armas no chão"
+    },
+    {
+      "name": "hello",
+      "file": "scripts/hello.lua",
+      "author": "sunshine.cc",
+      "version": "1.0",
+      "description": "primeiro script: opções no menu e um texto na tela"
+    },
+    {
+      "name": "hit-notify",
+      "file": "scripts/hit-notify.lua",
+      "author": "sunshine.cc",
+      "version": "1.0",
+      "description": "aviso na tela quando você acerta ou elimina alguém"
+    },
+    {
+      "name": "kill-counter",
+      "file": "scripts/kill-counter.lua",
+      "author": "sunshine.cc",
+      "version": "1.0",
+      "description": "conta suas kills e guarda o total entre as partidas"
+    },
+    {
+      "name": "sniper-dot",
+      "file": "scripts/sniper-dot.lua",
+      "author": "sunshine.cc",
+      "version": "1.0",
+      "description": "ponto no centro com as snipers quando a mira está fechada"
+    }
+  ]
+}
