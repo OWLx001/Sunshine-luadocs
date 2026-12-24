@@ -2,7 +2,7 @@
 
 Documentação, exemplos e biblioteca de scripts Lua do menu sunshine.cc.
 
-- **Site:** https://owlx001.github.io/Sunshine-luadocs/
+- **Site:** https://owlx001.github.io/Sunshine-luadocs/ (português e inglês; `?lang=pt` ou `?lang=en` no endereço escolhe o idioma)
 - **Referência:** [api.md](api.md)
 - **Exemplos:** [scripts/](scripts)
 
@@ -36,7 +36,8 @@ Em **Scripts → library**, escreva `OWLx001/Sunshine-luadocs` e clique em **ope
    -- @version 1.0
    -- @description o que ele faz, em uma linha
    ```
-2. Rode `python tools/build.py`.
-3. Mande o commit com o script e com os arquivos gerados (`index.json`, `data.js`, `api.md`).
+2. Em `en.json`, ponha a descrição em inglês ao lado da descrição em português. Sem isso, o site em inglês mostra a original.
+3. Rode `python tools/build.py`.
+4. Mande o commit com o script e com os arquivos gerados (`index.json`, `data.js`, `api.md`).
 
 Leia o código antes de instalar um script de outra pessoa: ele pode mudar as opções do seu menu e mandar comandos ao console.

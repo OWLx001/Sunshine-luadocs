@@ -5,12 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scripts Lua do sunshine</title>
 <meta name="description" content="Documentação, exemplos e biblioteca de scripts Lua do menu sunshine.cc.">
+<script>
+{
+  // ?lang=pt ou ?lang=en no endereço, depois a última escolha, depois o idioma do navegador
+  let saved; try { saved = localStorage.getItem('lua-docs-lang'); } catch {}
+  const want = new URLSearchParams(location.search).get('lang') || saved || navigator.language || 'pt';
+  document.documentElement.lang = /^pt/i.test(want) ? 'pt-BR' : 'en';
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23adc0ff'/%3E%3Cg fill='%23111'%3E%3Cpath d='M6 15a6 6 0 0 1 12 0z'/%3E%3Crect x='4' y='16.500' width='16' height='1.600' rx='.8'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#101116;--panel:#191b22;--raised:#22252e;--ink:#eceffb;--dim:#a3a9bd;--accent:#adc0ff;--line:#2c303c}
 *{box-sizing:border-box;min-width:0}
+html[lang="en"] [lang="pt-BR"],html[lang="pt-BR"] [lang="en"]{display:none}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
 a{color:var(--accent)}
@@ -37,6 +46,8 @@ p{margin:0 0 14px;max-width:66ch}
 .hero p{font-size:18px;color:#c9cfe4}
 button,.button{font:600 15px/1 Inter,system-ui,sans-serif;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--raised);color:var(--ink);cursor:pointer;text-decoration:none}
 button:hover,.button:hover{border-color:var(--accent)}
+.short{display:none}
+#lang{flex:none;min-height:40px;padding:0 14px;gap:8px;font-size:14px}
 .main{background:var(--accent);color:#11131b;border-color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
@@ -56,6 +67,8 @@ kbd{font:500 13px "JetBrains Mono",Consolas,monospace;background:var(--raised);b
 .script summary span{color:var(--dim)}
 .script summary::after{content:"ver código";color:var(--accent);font-weight:600;font-size:15px}
 .script[open] summary::after{content:"fechar"}
+html[lang="en"] .script summary::after{content:"view code"}
+html[lang="en"] .script[open] summary::after{content:"close"}
 .code{background:var(--bg);border-radius:12px;padding:16px 18px;margin-bottom:12px}
 .script .row{margin-bottom:18px}
 .find{display:grid;grid-template-columns:210px minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:26px}
@@ -77,18 +90,19 @@ input::placeholder{color:var(--dim)}
 footer{color:var(--dim);font-size:15px;padding:28px max(5vw,16px);border-top:1px solid var(--line)}
 .k{color:#c792ea}.s{color:#e8b48f}.c{color:#7f9a72}.n{color:#b9d6a3}.f{color:#e3dca4}.l{color:#7fd6c2}
 @media(max-width:900px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.steps,.limits{grid-template-columns:repeat(2,minmax(0,1fr))}.find{grid-template-columns:minmax(0,1fr)}.side{position:static;display:flex;overflow-x:auto}.side a{flex:none}}
-@media(max-width:600px){.brand span{display:none}.steps,.limits,.item{grid-template-columns:minmax(0,1fr)}.script summary{grid-template-columns:minmax(0,1fr) auto}.script summary span{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){.brand span,.long{display:none}.short{display:inline}#lang{padding:0 11px}header .wrap{gap:10px}nav{mask-image:linear-gradient(90deg,#000 calc(100% - 22px),#0000);padding-right:16px}nav a{padding-inline:9px}.steps,.limits,.item{grid-template-columns:minmax(0,1fr)}.script summary{grid-template-columns:minmax(0,1fr) auto}.script summary span{grid-column:1/-1;grid-row:2}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <a class="brand" href="#topo"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#adc0ff"/><g fill="#111"><path d="M6.500 14.500a5.500 5.500 0 0 1 11 0z"/><rect x="4.500" y="16" width="15" height="1.600" rx=".8"/><rect x="7.500" y="18.700" width="9" height="1.600" rx=".8"/></g><path d="M12 4.200v1.900M6.300 6.600l1.200 1.200M17.700 6.600l-1.200 1.200" stroke="#111" stroke-width="1.500" stroke-linecap="round"/></svg><span>sunshine.cc lua</span></a>
-  <nav aria-label="Seções"><a href="#comecar">Começar</a><a href="#exemplos">Exemplos</a><a href="#referencia">Referência</a><a href="#limites">Limites</a><a href="#biblioteca">Biblioteca</a></nav>
+  <nav id="nav" aria-label="Seções"><a href="#comecar"><span lang="pt-BR">Começar</span><span lang="en">Start</span></a><a href="#exemplos"><span lang="pt-BR">Exemplos</span><span lang="en">Examples</span></a><a href="#referencia"><span lang="pt-BR">Referência</span><span lang="en">Reference</span></a><a href="#limites"><span lang="pt-BR">Limites</span><span lang="en">Limits</span></a><a href="#biblioteca"><span lang="pt-BR">Biblioteca</span><span lang="en">Library</span></a></nav>
+  <button type="button" id="lang"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span lang="en"><span class="long">Português</span><span class="short">PT</span></span><span lang="pt-BR"><span class="long">English</span><span class="short">EN</span></span></button>
 </div></header>
 
 <main id="topo">
-<section class="hero">
+<section class="hero" id="inicio">
   <svg class="sun" viewBox="0 0 1240 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     <defs>
       <linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe6ff"/><stop offset="1" stop-color="#8fa4ee"/></linearGradient>
@@ -102,81 +116,80 @@ footer{color:var(--dim);font-size:15px;padding:28px max(5vw,16px);border-top:1px
   </svg>
   <div class="wrap">
     <div>
-      <h1>Escreva seus scripts dentro do menu</h1>
-      <p>Lua 5.4 com editor, console e biblioteca no próprio sunshine.cc. Desenhe na tela, crie opções no menu e reaja ao que acontece na partida.</p>
-      <div class="row"><a class="button main" href="#comecar">Começar</a><a class="button" href="#referencia">Ver a referência</a></div>
+      <h1><span lang="pt-BR">Escreva seus scripts dentro do menu</span><span lang="en">Write your scripts inside the menu</span></h1>
+      <p><span lang="pt-BR">Lua 5.4 com editor, console e biblioteca no próprio sunshine.cc. Desenhe na tela, crie opções no menu e reaja ao que acontece na partida.</span><span lang="en">Lua 5.4 with an editor, a console and a library built into sunshine.cc. Draw on screen, create menu options and react to what happens in the match.</span></p>
+      <div class="row"><a class="button main" href="#comecar"><span lang="pt-BR">Começar</span><span lang="en">Get started</span></a><a class="button" href="#referencia"><span lang="pt-BR">Ver a referência</span><span lang="en">See the reference</span></a></div>
     </div>
     <div class="window"><b>hello.lua</b><pre><code id="sample"></code></pre></div>
   </div>
 </section>
 
 <section class="band" id="comecar"><div class="wrap">
-  <h2>Do zero ao primeiro script</h2>
-  <p class="lead">Não precisa instalar nada. O editor vem com o menu.</p>
+  <h2><span lang="pt-BR">Do zero ao primeiro script</span><span lang="en">From zero to your first script</span></h2>
+  <p class="lead"><span lang="pt-BR">Não precisa instalar nada. O editor vem com o menu.</span><span lang="en">Nothing to install. The editor comes with the menu.</span></p>
   <ol class="steps">
-    <li><strong>Abra Scripts</strong>Fica na barra lateral do menu, abaixo de Configs.</li>
-    <li><strong>Crie um arquivo</strong>Escreva um nome no campo de busca e clique em +. Ele já nasce com um exemplo que funciona.</li>
-    <li><strong>Rode</strong><kbd>F5</kbd> salva e roda, <kbd>Ctrl</kbd> <kbd>S</kbd> só salva, <kbd>Ctrl</kbd> <kbd>Espaço</kbd> completa o nome das funções.</li>
-    <li><strong>Ajuste</strong>O que você cria com <code>ui.*</code> aparece na página do script. Cada script carregado ganha uma linha na barra lateral.</li>
+    <li><strong><span lang="pt-BR">Abra Scripts</span><span lang="en">Open Scripts</span></strong><span lang="pt-BR">Fica na barra lateral do menu, abaixo de Configs.</span><span lang="en">It is on the side bar of the menu, below Configs.</span></li>
+    <li><strong><span lang="pt-BR">Crie um arquivo</span><span lang="en">Create a file</span></strong><span lang="pt-BR">Escreva um nome no campo de busca e clique em +. Ele já nasce com um exemplo que funciona.</span><span lang="en">Type a name in the search box and click +. It starts with an example that works.</span></li>
+    <li><strong><span lang="pt-BR">Rode</span><span lang="en">Run it</span></strong><span lang="pt-BR"><kbd>F5</kbd> salva e roda, <kbd>Ctrl</kbd> <kbd>S</kbd> só salva, <kbd>Ctrl</kbd> <kbd>Espaço</kbd> completa o nome das funções.</span><span lang="en"><kbd>F5</kbd> saves and runs, <kbd>Ctrl</kbd> <kbd>S</kbd> only saves, <kbd>Ctrl</kbd> <kbd>Space</kbd> completes function names.</span></li>
+    <li><strong><span lang="pt-BR">Ajuste</span><span lang="en">Adjust it</span></strong><span lang="pt-BR">O que você cria com <code>ui.*</code> aparece na página do script. Cada script carregado ganha uma linha na barra lateral.</span><span lang="en">What you create with <code>ui.*</code> shows up on the script's page. Each loaded script gets a line on the side bar.</span></li>
   </ol>
 </div></section>
 
 <section class="band alt" id="exemplos"><div class="wrap">
-  <h2>Exemplos para abrir e mudar</h2>
-  <p class="lead">Os mesmos arquivos vêm no menu: com a lista vazia, clique em "adicionar os exemplos".</p>
+  <h2><span lang="pt-BR">Exemplos para abrir e mudar</span><span lang="en">Examples to open and change</span></h2>
+  <p class="lead"><span lang="pt-BR">Os mesmos arquivos vêm no menu: com a lista vazia, clique em "adicionar os exemplos".</span><span lang="en">The same files come with the menu: while the list is empty, click "add the examples".</span></p>
   <div id="scripts"></div>
 </div></section>
 
 <section class="band" id="referencia"><div class="wrap">
-  <h2>Referência</h2>
-  <p class="lead">O que está entre colchetes é opcional. No editor, o botão do livro abre esta lista ao lado do código.</p>
+  <h2><span lang="pt-BR">Referência</span><span lang="en">Reference</span></h2>
+  <p class="lead"><span lang="pt-BR">O que está entre colchetes é opcional. No editor, o botão do livro abre esta lista ao lado do código.</span><span lang="en">Anything in square brackets is optional. In the editor, the book button opens this list next to the code.</span></p>
   <div class="find">
     <div class="side" id="side"></div>
     <div>
-      <label for="search" hidden>Buscar na referência</label>
-      <input id="search" type="search" placeholder="Buscar: bbox, notify, fov..." autocomplete="off">
+      <input id="search" type="search" aria-label="Buscar na referência" placeholder="Buscar: bbox, notify, fov..." autocomplete="off">
       <div id="api"></div>
     </div>
   </div>
 </div></section>
 
 <section class="band alt" id="limites"><div class="wrap">
-  <h2>O que um script não pode fazer</h2>
-  <p class="lead">Cada script roda separado dos outros. Se passar de um limite ele é descarregado e o motivo aparece no console.</p>
+  <h2><span lang="pt-BR">O que um script não pode fazer</span><span lang="en">What a script cannot do</span></h2>
+  <p class="lead"><span lang="pt-BR">Cada script roda separado dos outros. Se passar de um limite ele é descarregado e o motivo aparece no console.</span><span lang="en">Each script runs apart from the others. If it goes over a limit it is unloaded and the reason shows up in the console.</span></p>
   <div class="limits">
-    <div><b>30 ms</b>por quadro em paint</div>
-    <div><b>50 ms</b>nos outros callbacks</div>
-    <div><b>64 MB</b>de memória por script</div>
-    <div><b>1 MB</b>de dados guardados com db</div>
+    <div><b>30 ms</b><span lang="pt-BR">por quadro em paint</span><span lang="en">per frame in paint</span></div>
+    <div><b>50 ms</b><span lang="pt-BR">nos outros callbacks</span><span lang="en">in the other callbacks</span></div>
+    <div><b>64 MB</b><span lang="pt-BR">de memória por script</span><span lang="en">of memory per script</span></div>
+    <div><b>1 MB</b><span lang="pt-BR">de dados guardados com db</span><span lang="en">of data kept with db</span></div>
   </div>
   <div class="two">
-    <div><h3>Arquivos e internet</h3><p class="lead">Sem acesso a arquivos do computador, a programas ou à rede. Imagens e fontes só das pastas <code>images</code> e <code>fonts</code>, e dados só pelo <code>db</code>.</p></div>
-    <div><h3>Console do jogo</h3><p class="lead">Comandos que desconectam, mudam binds, gravam configs ou mexem com senhas são recusados. Os outros têm um limite por segundo.</p></div>
-    <div><h3>Mira</h3><p class="lead">O ângulo do comando é só leitura. O menu decide a mira final do tiro, e um script que mudasse só uma parte dela faria o tiro sair para outro lugar.</p></div>
-    <div><h3>Desenho e trace</h3><p class="lead"><code>render.*</code> só em paint e menu_paint. <code>trace.*</code> só nos callbacks do jogo. Para usar um no outro, guarde o resultado numa variável.</p></div>
+    <div><h3><span lang="pt-BR">Arquivos e internet</span><span lang="en">Files and internet</span></h3><p class="lead"><span lang="pt-BR">Sem acesso a arquivos do computador, a programas ou à rede. Imagens e fontes só das pastas <code>images</code> e <code>fonts</code>, e dados só pelo <code>db</code>.</span><span lang="en">No access to files on the computer, to programs or to the network. Images and fonts only from the <code>images</code> and <code>fonts</code> folders, and data only through <code>db</code>.</span></p></div>
+    <div><h3><span lang="pt-BR">Console do jogo</span><span lang="en">Game console</span></h3><p class="lead"><span lang="pt-BR">Comandos que desconectam, mudam binds, gravam configs ou mexem com senhas são recusados. Os outros têm um limite por segundo.</span><span lang="en">Commands that disconnect, change binds, write configs or touch passwords are refused. The others have a limit per second.</span></p></div>
+    <div><h3><span lang="pt-BR">Mira</span><span lang="en">Aim</span></h3><p class="lead"><span lang="pt-BR">O ângulo do comando é só leitura. O menu decide a mira final do tiro, e um script que mudasse só uma parte dela faria o tiro sair para outro lugar.</span><span lang="en">The angle of the command is read only. The menu decides the final aim of the shot, and a script that changed only part of it would send the shot somewhere else.</span></p></div>
+    <div><h3><span lang="pt-BR">Desenho e trace</span><span lang="en">Drawing and trace</span></h3><p class="lead"><span lang="pt-BR"><code>render.*</code> só em paint e menu_paint. <code>trace.*</code> só nos callbacks do jogo. Para usar um no outro, guarde o resultado numa variável.</span><span lang="en"><code>render.*</code> only in paint and menu_paint. <code>trace.*</code> only in the game callbacks. To use one in the other, keep the result in a variable.</span></p></div>
   </div>
 </div></section>
 
 <section class="band" id="biblioteca"><div class="wrap two">
   <div>
-    <h2>Monte a sua biblioteca</h2>
-    <p class="lead">A aba library do menu instala scripts de qualquer repositório público do GitHub que tenha um <code>index.json</code> na raiz. Escreva <code>dono/repositório</code> e clique em abrir. Os exemplos desta página estão em <code>OWLx001/Sunshine-luadocs</code>.</p>
-    <p class="lead">O script baixado não carrega sozinho. Leia o código antes de ligar: um script pode mudar as opções do seu menu e mandar comandos ao console.</p>
+    <h2><span lang="pt-BR">Monte a sua biblioteca</span><span lang="en">Build your own library</span></h2>
+    <p class="lead"><span lang="pt-BR">A aba library do menu instala scripts de qualquer repositório público do GitHub que tenha um <code>index.json</code> na raiz. Escreva <code>dono/repositório</code> e clique em abrir. Os exemplos desta página estão em <code>OWLx001/Sunshine-luadocs</code>.</span><span lang="en">The library tab of the menu installs scripts from any public GitHub repository that has an <code>index.json</code> at its root. Type <code>owner/name</code> and click open. The examples on this page are in <code>OWLx001/Sunshine-luadocs</code>.</span></p>
+    <p class="lead"><span lang="pt-BR">O script baixado não carrega sozinho. Leia o código antes de ligar: um script pode mudar as opções do seu menu e mandar comandos ao console.</span><span lang="en">A downloaded script does not load on its own. Read the code before you turn it on: a script can change your menu options and send commands to the console.</span></p>
   </div>
   <div class="window"><b>index.json</b><pre><code>{
   "scripts": [
     {
       "name": "hit-notify",
       "file": "scripts/hit-notify.lua",
-      "author": "seu nome",
+      "author": "<span lang="pt-BR">seu nome</span><span lang="en">your name</span>",
       "version": "1.0",
-      "description": "aviso quando você acerta"
+      "description": "<span lang="pt-BR">aviso quando você acerta</span><span lang="en">notice when you hit</span>"
     }
   ]
 }</code></pre></div>
 </div></section>
 </main>
-<footer><div class="wrap">Scripts ficam em <code>%APPDATA%\velocity\lua</code>. Arquivos desta página: <a href="https://github.com/OWLx001/Sunshine-luadocs">OWLx001/Sunshine-luadocs</a>.</div></footer>
+<footer><div class="wrap"><span lang="pt-BR">Scripts ficam em <code>%APPDATA%\velocity\lua</code>. Arquivos desta página:</span><span lang="en">Scripts are kept in <code>%APPDATA%\velocity\lua</code>. Files of this page:</span> <a href="https://github.com/OWLx001/Sunshine-luadocs">OWLx001/Sunshine-luadocs</a>.</div></footer>
 
 <script src="data.js"></script>
 <script>
@@ -195,35 +208,72 @@ const paint = code => {
   });
 };
 const at = id => document.getElementById(id);
-const { api, scripts } = window.DOCS;
+const { api, scripts, en } = window.DOCS;
+const english = () => document.documentElement.lang === 'en';
+const tr = text => en[text] ?? text;
+const say = text => english() ? tr(text) : text;
+const both = (pt, other) => pt === other ? pt : `<span lang="pt-BR">${pt}</span><span lang="en">${other}</span>`;
+// descrição e comentários do código em inglês; o resto do arquivo não muda
+const code_in = (code, to_english) => to_english ? code.replace(/(--\s+(?:@description\s+)?)(.+)$/gm, (all, start, text) => start + tr(text)) : code;
 const plain = code => code.replace(/^(--[^\n]*\n)+\n?/, '');
 
-at('sample').innerHTML = paint(plain(scripts.find(s => s.name === 'hello').code).trimEnd());
+const hello = scripts.find(s => s.name === 'hello').code;
+at('sample').innerHTML = both(...[false, true].map(e => paint(plain(code_in(hello, e)).trimEnd())));
 
-at('scripts').innerHTML = scripts.map((s, i) => `<details class="script"><summary><b>${esc(s.name)}</b><span>${esc(s.description)}</span></summary>
-<div class="code"><pre><code>${paint(s.code)}</code></pre></div>
-<div class="row"><button type="button" data-copy="${i}">Copiar</button><a class="button" href="${esc(s.file)}" download>Baixar</a></div></details>`).join('');
+at('scripts').innerHTML = scripts.map((s, i) => `<details class="script"><summary><b>${esc(s.name)}</b><span>${both(esc(s.description), esc(tr(s.description)))}</span></summary>
+<div class="code"><pre><code>${both(paint(s.code), paint(code_in(s.code, true)))}</code></pre></div>
+<div class="row"><button type="button" data-copy="${i}">${both('Copiar', 'Copy')}</button><a class="button" href="${esc(s.file)}" download data-file="${i}">${both('Baixar', 'Download')}</a></div></details>`).join('');
 at('scripts').addEventListener('click', async e => {
+  const file = e.target.closest('[data-file]');
+  if (file && english()) {
+    e.preventDefault();
+    const s = scripts[file.dataset.file], url = URL.createObjectURL(new Blob([code_in(s.code, true)], { type: 'text/plain' }));
+    Object.assign(document.createElement('a'), { href: url, download: s.name + '.lua' }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return;
+  }
   const b = e.target.closest('[data-copy]');
   if (!b) return;
-  try { await navigator.clipboard.writeText(scripts[b.dataset.copy].code); b.textContent = 'Copiado'; }
-  catch { b.textContent = 'Não deu para copiar'; }
-  setTimeout(() => b.textContent = 'Copiar', 1600);
+  try { await navigator.clipboard.writeText(code_in(scripts[b.dataset.copy].code, english())); b.innerHTML = both('Copiado', 'Copied'); }
+  catch { b.innerHTML = both('Não deu para copiar', 'Could not copy'); }
+  setTimeout(() => b.innerHTML = both('Copiar', 'Copy'), 1600);
 });
 
-at('side').innerHTML = api.map(g => `<a href="#api-${g.id}">${esc(g.title)}</a>`).join('');
+at('side').innerHTML = api.map(g => `<a href="#api-${g.id}">${both(esc(g.title), esc(tr(g.title)))}</a>`).join('');
 const show = () => {
   const q = at('search').value.trim().toLowerCase();
   const html = api.map(g => {
-    const items = g.items.filter(i => !q || i.join(' ').toLowerCase().includes(q));
+    const items = g.items.filter(i => !q || i.map(say).join(' ').toLowerCase().includes(q));
     if (!items.length) return '';
-    return `<div class="group" id="api-${g.id}"><h3>${esc(g.title)}</h3>${g.note && !q ? `<p>${esc(g.note)}</p>` : ''}${items.map(([name, back, text]) =>
-      `<div class="item"><code>${esc(name)}</code><span>${back ? `<i>${esc(back)}</i>` : ''}${back && text ? ' · ' : ''}${esc(text)}</span></div>`).join('')}</div>`;
+    return `<div class="group" id="api-${g.id}"><h3>${esc(say(g.title))}</h3>${g.note && !q ? `<p>${esc(say(g.note))}</p>` : ''}${items.map(([name, back, text]) =>
+      `<div class="item"><code>${esc(name)}</code><span>${back ? `<i>${esc(say(back))}</i>` : ''}${back && text ? ' · ' : ''}${esc(say(text))}</span></div>`).join('')}</div>`;
   }).join('');
-  at('api').innerHTML = html || `<p class="group">Nada com "${esc(q)}".</p>`;
+  at('api').innerHTML = html || `<p class="group">${english() ? 'Nothing with' : 'Nada com'} "${esc(q)}".</p>`;
 };
 at('search').addEventListener('input', show);
-show();
+
+const apply = () => {
+  const e = english();
+  document.title = e ? 'Lua scripts for sunshine' : 'Scripts Lua do sunshine';
+  document.querySelector('meta[name=description]').content = e ? 'Documentation, examples and library of Lua scripts for the sunshine.cc menu.' : 'Documentação, exemplos e biblioteca de scripts Lua do menu sunshine.cc.';
+  at('nav').ariaLabel = e ? 'Sections' : 'Seções';
+  at('lang').ariaLabel = e ? 'Português: mudar o idioma da página' : 'English: change the page language';
+  at('search').ariaLabel = e ? 'Search the reference' : 'Buscar na referência';
+  at('search').placeholder = e ? 'Search: bbox, notify, fov...' : 'Buscar: bbox, notify, fov...';
+  show();
+};
+at('lang').addEventListener('click', () => {
+  // o que está no alto da tela continua no mesmo lugar depois da troca
+  const mark = document.elementFromPoint(innerWidth / 2, 90)?.closest('.group, section')?.id;
+  const top = mark && at(mark).getBoundingClientRect().top;
+  const lang = english() ? 'pt' : 'en';
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+  try { localStorage.setItem('lua-docs-lang', lang); } catch {}
+  const url = new URL(location); url.searchParams.set('lang', lang); history.replaceState(null, '', url);
+  apply();
+  if (mark) scrollBy({ top: at(mark).getBoundingClientRect().top - top, behavior: 'instant' });
+});
+apply();
 }
 </script>
 </body>
