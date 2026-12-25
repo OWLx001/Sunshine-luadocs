@@ -25,12 +25,36 @@
       "description_en": "changes the field of view smoothly and leaves it alone while scoped"
     },
     {
+      "name": "esp-extras",
+      "file": "scripts/esp-extras.lua",
+      "author": "sunshine.cc",
+      "version": "1.0",
+      "description": "aviso de vida baixa, barra de munição e distância dentro do ESP",
+      "description_en": "low health warning, ammo bar and distance inside the ESP"
+    },
+    {
       "name": "grenades",
       "file": "scripts/grenades.lua",
       "author": "sunshine.cc",
       "version": "1.0",
       "description": "nome e distância das granadas no ar e das armas no chão",
       "description_en": "name and distance of grenades in the air and weapons on the ground"
+    },
+    {
+      "name": "ground-ring",
+      "file": "scripts/ground-ring.lua",
+      "author": "sunshine.cc",
+      "version": "1.0",
+      "description": "anel que pulsa no chão embaixo de cada inimigo",
+      "description_en": "pulsing ring on the ground under each enemy"
+    },
+    {
+      "name": "health-chams",
+      "file": "scripts/health-chams.lua",
+      "author": "sunshine.cc",
+      "version": "1.0",
+      "description": "pinta cada inimigo pela vida, do verde ao vermelho",
+      "description_en": "paints each enemy by health, from green to red"
     },
     {
       "name": "hello",
@@ -55,6 +79,14 @@
       "version": "1.0",
       "description": "conta suas kills e guarda o total entre as partidas",
       "description_en": "counts your kills and keeps the total between matches"
+    },
+    {
+      "name": "shot-log",
+      "file": "scripts/shot-log.lua",
+      "author": "sunshine.cc",
+      "version": "1.0",
+      "description": "acertos e erros dos seus tiros, com som",
+      "description_en": "hits and misses of your shots, with sound"
     },
     {
       "name": "sniper-dot",

@@ -264,7 +264,7 @@ const show = () => {
   const html = api.map(g => {
     const items = g.items.filter(i => !q || i.map(say).join(' ').toLowerCase().includes(q));
     if (!items.length) return '';
-    return `<div class="group" id="api-${g.id}"><h3>${esc(say(g.title))}</h3>${g.note && !q ? `<p>${esc(say(g.note))}</p>` : ''}${items.map(([name, back, text]) =>
+    return `<div class="group" id="api-${g.id}"><h3>${esc(say(g.title))}</h3>${g.note && !q ? `<p>${esc(say(g.note)).replace('options.md', '<a href="https://github.com/OWLx001/Sunshine-luadocs/blob/main/options.md">options.md</a>')}</p>` : ''}${items.map(([name, back, text]) =>
       `<div class="item"><code>${esc(name)}</code><span>${back ? `<i>${esc(say(back))}</i>` : ''}${back && text ? ' · ' : ''}${esc(say(text))}</span></div>`).join('')}</div>`;
   }).join('');
   at('api').innerHTML = html || `<p class="group">${english() ? 'Nothing with' : 'Nada com'} "${esc(q)}".</p>`;

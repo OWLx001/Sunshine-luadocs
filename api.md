@@ -6,8 +6,11 @@ Lua 5.4. Gerado de `api.json` por `tools/build.py`.
 - [Eventos do jogo](#eventos-do-jogo)
 - [Opções no menu](#opções-no-menu)
 - [Desenho](#desenho)
+- [Desenho no mundo](#desenho-no-mundo)
 - [Imagens](#imagens)
 - [Jogadores](#jogadores)
+- [Visual de um jogador](#visual-de-um-jogador)
+- [Elementos no ESP](#elementos-no-esp)
 - [Armas no chão e granadas](#armas-no-chão-e-granadas)
 - [Comando](#comando)
 - [Trace](#trace)
@@ -29,6 +32,7 @@ Funções que o menu chama para você. Um erro dentro de um callback descarrega 
 | `"menu_paint"` | fn() | todo quadro com o menu aberto, por cima dele |
 | `"create_move"` | fn(cmd) | antes de cada comando ir para o servidor |
 | `"override_view"` | fn(view) | câmera: leia e troque view.fov, view.origin e view.angles |
+| `"shot"` | fn(s) | o resultado de um tiro seu: s.hit, s.target, s.reason, s.hitgroup, s.damage, s.expected_damage, s.health (acerto), s.hitchance (erro) e s.aimed (false em granada e tiro manual) |
 | `"frame_stage"` | fn(stage) | etapas do quadro do jogo |
 | `"level_init"` | fn(map) | entrou num mapa |
 | `"level_shutdown"` | fn() | saiu do mapa |
@@ -80,11 +84,26 @@ Só dentro de "paint" e "menu_paint". Medidas em pixels da tela.
 | `render.circle_filled(x, y, radius, color)` |  |  |
 | `render.triangle(x1, y1, x2, y2, x3, y3, color)` |  |  |
 | `render.polyline({x, y, ...}, color[, thick[, closed]])` |  |  |
+| `render.glow(fn)` |  | o que fn desenhar vira brilho borrado; desenhe por cima depois |
+| `render.shadow(x, y, w, h, color[, size[, round]])` |  | halo macio em volta de um retângulo |
+| `render.arc(x, y, radius, from, to, color[, thick])` |  | em graus: 0 fica em cima e cresce no sentido do relógio |
 | `render.blur(x, y, w, h[, round])` |  | desfoca o jogo atrás do retângulo |
 | `render.push_clip(x, y, w, h)` |  | limita o desenho a uma área |
 | `render.pop_clip()` |  |  |
 | `render.screen_size()` | w, h |  |
 | `render.world_to_screen(vec)` | x, y \| nil | nil quando o ponto está fora da tela |
+
+## Desenho no mundo
+
+Também só em "paint" e "menu_paint". As posições são vetores do mapa; o que passa atrás da câmera é cortado no lugar certo. Devolvem false quando não há nada na tela.
+
+| Chamada | Devolve | |
+| --- | --- | --- |
+| `render.world_line(from, to, color[, thick])` | bool |  |
+| `render.world_circle(center, radius, color[, thick[, fill]])` | bool | deitado no chão; fill é a cor de dentro, e thick 0 tira a borda |
+| `render.world_box(mins, maxs, color[, thick])` | bool | as 12 arestas de uma caixa |
+| `render.world_polygon({vector, ...}, color[, border[, thick]])` | bool | polígono convexo de 3 a 64 pontos |
+| `render.camera()` | tabela \| nil | origin, angles e fov deste quadro |
 
 ## Imagens
 
@@ -101,6 +120,8 @@ png, jpg, bmp e gif na pasta images. Até 32 por script. O gif anda sozinho.
 | `img:set_frame(i)` |  |  |
 | `img:set_speed(x)` |  | 1 é a velocidade normal |
 | `img:reset()` |  |  |
+| `render.avatar(player, x, y, size[, round[, color]])` | bool | foto da Steam; false enquanto não chega e para bots |
+| `render.weapon_icon(name, x, y, height[, color])` | w, h \| nil | ícone do jogo, com o nome de player:get_weapon() |
 
 ## Jogadores
 
@@ -132,6 +153,29 @@ png, jpg, bmp e gif na pasta images. Até 32 por script. O gif anda sozinho.
 | `player:get_bone_pos(name)` | vector \| nil | head, neck, chest, stomach, pelvis, left_hand, right_hand, left_foot, right_foot ou o número do osso |
 | `player:get_bbox()` | x1, y1, x2, y2 \| nil | a caixa na tela |
 | `player:get_prop(class, field[, type])` | valor \| nil | lê um campo do jogo; class é a classe que declara o campo; type: int, uint, byte, short, int64, bool, float, vector, string |
+
+## Visual de um jogador
+
+Vale para um jogador só e passa na frente do que está no menu, até o script sair, o mapa acabar ou você chamar com nil. O glow segue os mesmos limites do glow do menu.
+
+| Chamada | Devolve | |
+| --- | --- | --- |
+| `player:set_chams({ visible = color, walls = color })` | bool | cor liga a camada, false desliga; a que ficar de fora continua como no menu. false quando o jogador está morto |
+| `material = "flat", walls_material = "flat"` |  | na mesma tabela: liquid, metallic, matte, flat, bloom, outlines, glow, electric, distortion, hologram, pearl e wireframe. metallic, electric e pearl só existem à vista |
+| `player:set_chams(nil)` | bool | volta ao que está no menu |
+| `player:set_glow(color)` | bool |  |
+| `player:set_glow(nil)` | bool |  |
+
+## Elementos no ESP
+
+Entram no ESP dos inimigos e aliados, em ordem com os outros elementos, quando o ESP deles está ligado. A função recebe o jogador cerca de 60 vezes por segundo; devolva nil para não mostrar nada. Até 16 por script.
+
+| Chamada | Devolve | |
+| --- | --- | --- |
+| `esp.add_flag(name, fn)` |  | fn(player) devolve texto[, cor]; aparece junto das flags |
+| `esp.add_text(name, position, fn)` |  | position: "top" ou "bottom"; fn(player) devolve texto[, cor] |
+| `esp.add_bar(name, position, fn)` |  | position: "left", "top", "bottom" ou "right"; fn(player) devolve de 0 a 1[, cor[, texto]] |
+| `esp.remove(name)` | bool | criar de novo com o mesmo nome troca o anterior |
 
 ## Armas no chão e granadas
 
@@ -171,13 +215,17 @@ Só em create_move, override_view, frame_stage e eventos. Em paint dá erro: o d
 
 ## Opções do sunshine
 
-Lê e muda as opções do próprio menu.
+Lê e muda as opções do próprio menu: chams, névoa, bloom, viewmodel, câmera, tudo. Os nomes estão em options.md.
 
 | Chamada | Devolve | |
 | --- | --- | --- |
 | `menu.list([text])` | lista | { category, name, type } de cada opção que tem esse texto |
 | `menu.get(category, name)` | valor \| nil |  |
 | `menu.set(category, name, value)` | bool | vale na hora; só entra na config se você salvar |
+| `menu.type(category, name)` | texto \| nil | toggle, boolean, integer, number, color, vector, flags ou string |
+| `menu.override(category, name, value)` | bool | troca a opção sem mexer no perfil: o valor do usuário volta quando o script solta, sai ou dá erro, e é ele que fica salvo |
+| `menu.release([category, name])` | bool | solta uma opção, ou todas as deste script |
+| `menu.find(category, name)` | opção \| nil | guarda a opção: o:get(), o:set(v), o:override(v) e o:release() |
 
 ## Jogo
 
@@ -211,6 +259,8 @@ db guarda até 1 MB por script e continua lá depois de fechar o jogo.
 | Chamada | Devolve | |
 | --- | --- | --- |
 | `client.notify(text[, color[, seconds]])` |  | aviso no canto da tela |
+| `client.play_sound(name[, volume])` | bool | um .wav da pasta sounds, ou um som do jogo como "sounds/ui/coin_pickup_01"; volume de 0 a 100 |
+| `effects.particle(path, position[, seconds])` | bool | partícula do jogo, como "particles/embedded/halo.vpcf"; até 24 ao mesmo tempo |
 | `client.delay(seconds, fn)` |  | chama fn uma vez, depois |
 | `client.time()` | segundos | desde que o menu abriu |
 | `client.frametime()` | segundos |  |
