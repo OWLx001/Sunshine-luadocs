@@ -28,6 +28,10 @@ end)
 
 Em **Scripts → library**, escreva `OWLx001/Sunshine-luadocs` e clique em **open**. O menu lê o `index.json` da raiz. Serve também para qualquer outro repositório público que tenha esse arquivo.
 
+## Mudar as opções do menu
+
+[options.md](options.md) tem o nome de cada opção que um script pode ler ou mudar. `menu.override` troca o valor só enquanto o script está ligado: o perfil do usuário continua como estava.
+
 ## Usar com um agente de IA (MCP)
 
 Em **Scripts → mcp**, ligue "aceitar agentes" e copie o comando para o Claude Code ou o JSON para o Cursor e outros. O agente passa a ler a referência, escrever, carregar e testar scripts com o jogo aberto.
