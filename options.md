@@ -978,6 +978,7 @@ Generated from the menu itself. `menu.list("fog")` shows the same inside the gam
 | `hit marker` | toggle |
 | `hit marker color` | color |
 | `hit marker duration` | number |
+| `hit marker place` | integer |
 | `hit marker type` | integer |
 | `hit sound` | toggle |
 | `hit sound type` | integer |
@@ -1553,8 +1554,8 @@ Generated from the menu itself. `menu.list("fog")` shows the same inside the gam
 
 | name | type |
 | --- | --- |
-| `bomb timer` | toggle |
-| `spectator list` | toggle |
+| `hide bomb timer` | toggle |
+| `hide spectator list` | toggle |
 
 ## peek assistance
 
