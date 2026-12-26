@@ -265,6 +265,7 @@ Generated from the menu itself. `menu.list("fog")` shows the same inside the gam
 | --- | --- |
 | `color` | color |
 | `crosshair overlay` | toggle |
+| `force crosshair` | toggle |
 | `outline` | number |
 | `outline color` | color |
 | `size` | number |
@@ -373,6 +374,18 @@ Generated from the menu itself. `menu.list("fog")` shows the same inside the gam
 | `show value` | toggle |
 | `text color` | color |
 
+## esp enemy hitboxes
+
+| name | type |
+| --- | --- |
+| `blocked` | color |
+| `lethal` | color |
+| `not lethal` | color |
+| `show blocked` | toggle |
+| `show damage` | toggle |
+| `style` | integer |
+| `visualize hitbox` | toggle |
+
 ## esp enemy item tags
 
 | name | type |
@@ -464,6 +477,19 @@ Generated from the menu itself. `menu.list("fog")` shows the same inside the gam
 | `icon color` | color |
 | `text color` | color |
 | `weapon` | toggle |
+
+## esp fire warning
+
+| name | type |
+| --- | --- |
+| `color` | color |
+| `grenade warning` | toggle |
+| `hide floor ring` | toggle |
+| `hide mine` | toggle |
+| `hide off screen` | toggle |
+| `hide seconds` | toggle |
+| `hide teammates` | toggle |
+| `range` | number |
 
 ## esp indicator - he grenade
 
@@ -1796,6 +1822,7 @@ Generated from the menu itself. `menu.list("fog")` shows the same inside the gam
 | `remove overhead` | toggle |
 | `remove recoil` | toggle |
 | `remove scope` | toggle |
+| `remove shadow` | toggle |
 | `remove shake` | toggle |
 | `remove skybox fog` | toggle |
 | `remove smoke` | toggle |
