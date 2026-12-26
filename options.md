@@ -383,7 +383,6 @@ Generated from the menu itself. `menu.list("fog")` shows the same inside the gam
 | `not lethal` | color |
 | `only where a bullet gets` | toggle |
 | `show damage` | toggle |
-| `style` | integer |
 | `visualize hitbox` | toggle |
 
 ## esp enemy item tags
@@ -985,6 +984,8 @@ Generated from the menu itself. `menu.list("fog")` shows the same inside the gam
 | `bullet impacts` | toggle |
 | `bullet tracer color` | color |
 | `bullet tracer duration` | number |
+| `bullet tracer style` | integer |
+| `bullet tracer width` | number |
 | `bullet tracers` | toggle |
 | `chat logs` | toggle |
 | `console logs` | toggle |
