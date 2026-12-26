@@ -381,7 +381,7 @@ Generated from the menu itself. `menu.list("fog")` shows the same inside the gam
 | `blocked` | color |
 | `lethal` | color |
 | `not lethal` | color |
-| `show blocked` | toggle |
+| `only where a bullet gets` | toggle |
 | `show damage` | toggle |
 | `style` | integer |
 | `visualize hitbox` | toggle |
