@@ -1502,6 +1502,7 @@ Generated from the menu itself. `menu.list("fog")` shows the same inside the gam
 | `fastladder` | toggle |
 | `jumpbug` | toggle |
 | `pixel surf` | toggle |
+| `quick stop` | toggle |
 | `slowwalk` | toggle |
 | `slowwalk speed` | number |
 | `test strafer` | toggle |
